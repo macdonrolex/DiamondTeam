@@ -129,17 +129,16 @@ public class CreateTests
     {
 
         // Arrange
-
-        // Use the page model created by SetUp.
+        var pageModel = new CreateModel(TestHelper.ProductService);
 
         // Act
-
         pageModel.OnGet();
         
         // Reset
 
         // Assert
-
+        
+        // The new create page has a product ready to be modified
         Assert.That(pageModel.Product, Is.Not.Null);
     }
 
