@@ -462,6 +462,12 @@ ul {
     position: relative;
 }
 
+/* Rounded corners on the home page pictures; the title strip is clipped to the same shape */
+.game-card .game-card-image {
+    overflow: hidden;
+    border-radius: 10px;
+}
+
 .game-card-title {
     position: absolute;
     right: 0;
@@ -540,6 +546,24 @@ ul {
     line-height: 2.25;
 }
 
+/* The title and its dark background slide in from the bottom edge of the picture on hover, instead of fading in */
+.game-card .game-card-title {
+    opacity: 1;
+    transform: translateY(100%);
+    transition: transform 260ms ease;
+}
+
+.game-card:hover .game-card-title,
+.game-card:focus-within .game-card-title {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card .game-card-title {
+        transition: none;
+    }
+}
+
 .game-card-menu {
     right: 1px;
     bottom: 1px;
@@ -576,6 +600,38 @@ ul {
 
 @media (hover: none) {
     .game-card-more-info {
+        transform: none;
+    }
+}
+
+/* More Info slides up from the bottom edge together with the title strip.
+   The menu box stays in place and hides the button while it waits below the edge. */
+.game-card .game-card-menu {
+    overflow: hidden;
+    border-radius: 0 0 10px 0;
+    opacity: 1;
+    visibility: visible;
+}
+
+.game-card .game-card-more-info {
+    transform: translateY(calc(100% + 2px));
+    transition: transform 260ms ease, background-color 180ms ease, box-shadow 180ms ease;
+}
+
+.game-card:hover .game-card-more-info,
+.game-card:focus-within .game-card-more-info {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .game-card .game-card-more-info {
+        transition: none;
+    }
+}
+
+/* Touch screens have no hover, so keep More Info showing there */
+@media (hover: none) {
+    .game-card .game-card-more-info {
         transform: none;
     }
 }
