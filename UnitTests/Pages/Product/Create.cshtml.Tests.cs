@@ -76,5 +76,46 @@ public class CreateTests
         Assert.That(result, Is.TypeOf<PageResult>());
     }
     
+    /// <summary>
+    /// Successful creation should create a new post in database
+    /// </summary>
+    [Test]
+    public void OnPost_Valid_Should_Create_A_New_Post()
+    {
+        // Arrange
+        var pageModel = new CreateModel(TestHelper.ProductService);
+        
+        // Give the page model the shared TempData, because a page model created with new has no request to create one
+        pageModel.TempData = TestHelper.TempData;
+
+        // Use the first entry as a new post
+        pageModel.Product = TestHelper.ProductService.GetAllData().First();
+        
+        // Give the new post a unique id.
+        pageModel.Product.Id = "test_id";
+        
+        // The number of posts before creation
+        var preCreateCount = TestHelper.ProductService.GetAllData().Count();
+
+        // Act
+        pageModel.OnPost();
+        
+        // The number of posts after creation
+        var result = TestHelper.ProductService.GetAllData().Count();
+
+        // Reset
+        
+        // Removed the post we just created
+        TestHelper.ProductService.DeleteData(pageModel.Product.Id);
+        
+        // Remove the success message, so the shared TempData is empty for the next test
+        TestHelper.TempData.Remove("SuccessMessage");
+
+        // Assert
+        
+        // Post number increase 1 after creation
+        Assert.That(result, Is.EqualTo(preCreateCount + 1));
+    }
+    
     #endregion OnPost
 }
