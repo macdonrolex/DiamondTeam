@@ -53,7 +53,7 @@ public class CreateModel : PageModel
         ProductService.AddProduct(Product);
         
         // Everything worked.
-        TempData["SuccessMessage"] = "Your post and image were uploaded.";
+        TempData["SuccessMessage"] = "Your post was created.";
         return RedirectToPage("/Product/Index");
     }
 
