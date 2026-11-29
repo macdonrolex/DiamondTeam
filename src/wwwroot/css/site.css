@@ -74,7 +74,7 @@
     color: #6c757d;
 }
 
-@@media (max-width: 768px) {
+@media (max-width: 768px) {
     .privacy-container {
         padding: 20px;
         margin: 20px 10px;
@@ -255,8 +255,6 @@ body {
     background-position: center;
     background-size: cover;
     background-attachment: fixed;
-    /* Margin bottom by footer height */
-    margin-bottom: 60px;
     /* Modify the background color*/
     /* Modify all fonts*/
     font-family: Chalkduster, fantasy;
@@ -404,20 +402,6 @@ ul {
     }
 }
 
-/* Modify the background colors of the navibar and the footer */
-.bg-navbar {
-    background: -webkit-linear-gradient(110deg, rgb(255, 255, 255) 60%, rgb(13, 12, 12) 60%);
-    background: -o-linear-gradient(110deg, rgb(255, 255, 255) 60%, rgb(13, 12, 12) 60%);
-    background: -moz-linear-gradient(110deg, rgb(255, 255, 255) 60%, rgb(13, 12, 12) 60%);
-    background: linear-gradient(110deg, rgb(255, 255, 255) 60%, rgb(13, 12, 12) 60%);
-}
-
-.bg-footer {
-    background: -webkit-linear-gradient(110deg, rgb(13, 12, 12) 60%, rgb(255, 255, 255) 60%);
-    background: -o-linear-gradient(110deg, rgb(13, 12, 12) 60%, rgb(255, 255, 255) 60%);
-    background: -moz-linear-gradient(110deg, rgb(13, 12, 12) 60%, rgb(255, 255, 255) 60%);
-    background: linear-gradient(110deg, rgb(13, 12, 12) 60%, rgb(255, 255, 255) 60%);
-}
 
 
 /* Front-page image cards */
@@ -570,7 +554,6 @@ ul {
     background: rgba(10, 10, 10, 0.1);
     border: 1px solid rgba(255, 255, 255, .95);
     border-radius: 6px;
-    border-color: rgba(255, 255, 255, .95);
     box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
     font-size: 1rem;
     font-weight: 600;
@@ -3297,7 +3280,8 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
     animation: post-fade-top linear both, post-fade-bottom linear both;
     animation-timeline: scroll(self), scroll(self);
     /* The top fade grows over the first 30px of scrolling; the bottom fade shrinks over the last 30px */
-    animation-range: 0px 30px, calc(100% - 30px) 100%;
+    animation-range-start: 0px, calc(100% - 30px);
+    animation-range-end: 30px, 100%;
 }
 
 @keyframes post-fade-top {
@@ -3326,7 +3310,8 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
     mask-image: linear-gradient(to right, transparent 0, #000 var(--post-fade-top), #000 calc(100% - var(--post-fade-bottom)), transparent 100%);
     animation: post-fade-top linear both, post-fade-bottom linear both;
     animation-timeline: scroll(self inline), scroll(self inline);
-    animation-range: 0px 30px, calc(100% - 30px) 100%;
+    animation-range-start: 0px, calc(100% - 30px);
+    animation-range-end: 30px, 100%;
 }
 
 /* Error page (404): a white GameHub card with a joke, a faded 404 and a peeking stick figure */
