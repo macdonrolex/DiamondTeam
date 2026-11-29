@@ -76,7 +76,10 @@ public class UpdateModel : PageModel
 		{
 			return NotFound();
 		}
-
+		
+		// Everything worked.
+		TempData["SuccessMessage"] = "Your post was updated.";
+		
 		return RedirectToPage("/Product/Index");
 	}
 
