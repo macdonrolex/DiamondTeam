@@ -131,13 +131,10 @@
     text-align: center;
 }
 
-/* The style class for the web name */
-.webName {
-    background-color: rgb(51 49 49 / 79%);
-    text-align: center;
-    color: rgb(184 181 181);
-    font-family: Chalkduster, fantasy;
-    border-radius: 10px 10px 10px;
+/* Empty space at the top of the home page, above the search and genre fields */
+.home-top-space {
+    height: 3rem;
+    margin-bottom: .5rem;
 }
 
 /* Please see documentation at https://docs.microsoft.com/aspnet/core/client-side/bundling-and-minification
