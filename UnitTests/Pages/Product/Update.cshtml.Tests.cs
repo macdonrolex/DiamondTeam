@@ -4,6 +4,7 @@ using ContosoCrafts.WebSite.Pages.Product;
 using ContosoCrafts.WebSite.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
 namespace UnitTests.Pages.Product;
 
@@ -187,6 +188,9 @@ public class UpdateTests
         var productService = new JsonFileProductService(webHostEnvironment);
         var pageModel = new UpdateModel(productService);
 
+        // Give the page model the shared TempData, because a page model created with new has no request to create one
+        pageModel.TempData = TestHelper.TempData;
+        
         // Backup original database for resetting.
         var backupData = productService.GetAllData().First();
 
@@ -201,6 +205,9 @@ public class UpdateTests
         
         // Update with the original first data in database
         productService.UpdateData(backupData);
+        
+        // Remove the success message, so the shared TempData is empty for the next test
+        TestHelper.TempData.Remove("SuccessMessage");
 
         // Assert
         
