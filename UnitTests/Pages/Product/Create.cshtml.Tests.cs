@@ -117,5 +117,43 @@ public class CreateTests
         Assert.That(result, Is.EqualTo(preCreateCount + 1));
     }
     
+    /// <summary>
+    /// Successful creation should set the success message for notification in index page.
+    /// </summary>
+    [Test]
+    public void OnPost_Valid_Should_Set_Success_Message()
+    {
+        // Arrange
+        var pageModel = new CreateModel(TestHelper.ProductService);
+        
+        // Give the page model the shared TempData, because a page model created with new has no request to create one
+        pageModel.TempData = TestHelper.TempData;
+
+        // Use the first entry as a new post
+        pageModel.Product = TestHelper.ProductService.GetAllData().First();
+        
+        // Give the new post a unique id.
+        pageModel.Product.Id = "test_id";
+
+        // Act
+        pageModel.OnPost();
+        
+        // Get the success message
+        var result =  pageModel.TempData["SuccessMessage"];
+
+        // Reset
+        
+        // Removed the post we just created
+        TestHelper.ProductService.DeleteData(pageModel.Product.Id);
+        
+        // Remove the success message, so the shared TempData is empty for the next test
+        TestHelper.TempData.Remove("SuccessMessage");
+
+        // Assert
+        
+        // Post number increase 1 after creation
+        Assert.That(result, Is.EqualTo("Your post was created."));
+    }
+    
     #endregion OnPost
 }
