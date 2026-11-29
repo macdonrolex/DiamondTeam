@@ -5,9 +5,8 @@
     ViewData["Title"] = "Home page";
 }
 
-<div>
-    <h1 class="webName">Game Hub</h1>
-</div>
+@* Empty space where the site name bar used to be, so the page keeps the same spacing. *@
+<div class="home-top-space" aria-hidden="true"></div>
 @(await Html.RenderComponentAsync<ProductList>(RenderMode.ServerPrerendered))
 
 <script src="_framework/blazor.server.js"></script>
