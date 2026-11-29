@@ -176,6 +176,45 @@ public class UpdateTests
         // The result is the page itself, not a redirect
         Assert.That(result, Is.TypeOf<PageResult>());
     }
+    
+    /// <summary>
+    /// After updating, the success message is set for notification in index page.
+    /// </summary>
+    [Test]
+    public void OnPost_Valid_Should_Set_Success_Message()
+    {
+        // Arrange
+        var webHostEnvironment = TestHelper.MockWebHostEnvironment.Object;
+        var productService = new JsonFileProductService(webHostEnvironment);
+        var pageModel = new UpdateModel(productService);
+
+        // Give the page model the shared TempData, because a page model created with new has no request to create one
+        pageModel.TempData = TestHelper.TempData;
+        
+        // Backup original database for resetting.
+        var backupData = productService.GetAllData().First();
+
+        // Get the first data, and modify it to a new data
+        pageModel.Product = productService.GetAllData().First();
+        pageModel.Product.Title = "test_title";
+
+        // Act
+        pageModel.OnPost();
+        var result =  pageModel.TempData["SuccessMessage"];
+
+        // Reset
+        
+        // Update with the original first data in database
+        productService.UpdateData(backupData);
+        
+        // Remove the success message, so the shared TempData is empty for the next test
+        TestHelper.TempData.Remove("SuccessMessage");
+
+        // Assert
+        
+        // The success message is set
+        Assert.That(result, Is.EqualTo("Your post was updated."));
+    }
 
     /// <summary>
     /// After updating, return to Index page
