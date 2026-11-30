@@ -28,6 +28,9 @@
     <InputFile class="post-create-file-picker" OnChange="LoadFile"/>
 </label>
 
+@* The preview image *@
+<img class="preview-image" src="@FilePath" alt="@DefaultImagePath" />
+
 @if (string.IsNullOrEmpty(ErrorMessage) == false)
 {
     <p class="post-create-error update-error">@ErrorMessage</p>
