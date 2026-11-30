@@ -2315,6 +2315,8 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
 /* Custom file picker: keep the native input accessible while showing a clear button. */
 .post-create-upload-control {
     display: flex;
+    justify-content: space-between;
+    margin-right: 100px;
     flex-wrap: wrap;
     align-items: center;
     gap: .8rem;
@@ -3767,4 +3769,5 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
 .preview-image {
     height: 150px;
     position: relative;
+    margin-bottom: 12px;
 }
