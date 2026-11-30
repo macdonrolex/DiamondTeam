@@ -28,13 +28,10 @@
     <InputFile class="post-create-file-picker" OnChange="LoadFile"/>
 </label>
 
-
 @if (string.IsNullOrEmpty(ErrorMessage) == false)
 {
     <p class="post-create-error update-error">@ErrorMessage</p>
 }
-
-
 
 @code {
 
