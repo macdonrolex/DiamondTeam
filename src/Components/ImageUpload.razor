@@ -20,15 +20,14 @@
     The value is FilePath, which LoadFile updates after a successful upload. *@
 <input type="hidden" name="Product.Image" value="@FilePath" autocomplete="off" />
 
-<p>
-    @* The upload control that the user sees *@
-    <label>
-        Upload an image of up to 10 MB:
-        @*  InputFile renders an <input type="file"> for a single file.
-            When the user chooses a file (the change event), it calls LoadFile. *@
-        <InputFile OnChange="LoadFile"/>
-    </label>
-</p>
+
+@* The upload control that the user sees *@
+<label>
+    @*  InputFile renders an <input type="file"> for a single file.
+        When the user chooses a file (the change event), it calls LoadFile. *@
+    <InputFile class="post-create-file-picker" OnChange="LoadFile"/>
+</label>
+
 
 @if (string.IsNullOrEmpty(ErrorMessage) == false)
 {
