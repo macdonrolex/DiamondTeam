@@ -50,13 +50,15 @@
             </div>
             @* Says which genre is applied, so the selected filter is easy to spot *@
             <small class="form-text search-pill-count" id="GenreStatus">
-                @if (GenreQuery == null)
+                @switch (GenreQuery == null)
                 {
-                    @:Showing all genres
-                }
-                else
-                {
-                    @:Filtered by <strong>@GenreQuery.Value.DisplayGenre()</strong>
+                    case true:
+                        @:Showing all genres
+                        break; 
+                        
+                    case false:
+                        @:Filtered by <strong>@GenreQuery.Value.DisplayGenre()</strong>
+                        break;
                 }
             </small>
         </div>
