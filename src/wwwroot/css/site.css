@@ -3233,7 +3233,6 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
         border: 1px solid rgba(255, 255, 255, .35);
         border-radius: 999px;
         background: linear-gradient(135deg, #526de5, #7955cc);
-        box-shadow: 0 8px 20px rgba(81, 94, 184, .24);
         color: #fff;
         font-family: inherit;
         font-weight: 700;
