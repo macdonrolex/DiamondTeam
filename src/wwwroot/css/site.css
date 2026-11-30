@@ -3763,3 +3763,8 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
         padding: 0 12px;
     }
 }
+
+.preview-image {
+    height: 150px;
+    position: relative;
+}
