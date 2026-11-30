@@ -459,10 +459,11 @@ ul {
     position: relative;
 }
 
-/* Rounded corners on the home page pictures; the title strip is clipped to the same shape */
+/* Soft, modern corners and a subtle shadow for the home page cover images. */
 .game-card .game-card-image {
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
 }
 
 .game-card-title {
@@ -605,7 +606,7 @@ ul {
    The menu box stays in place and hides the button while it waits below the edge. */
 .game-card .game-card-menu {
     overflow: hidden;
-    border-radius: 0 0 10px 0;
+    border-radius: 0 0 12px 0;
     opacity: 1;
     visibility: visible;
 }
