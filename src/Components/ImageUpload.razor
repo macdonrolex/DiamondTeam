@@ -88,7 +88,7 @@
         // We are not allowed to do try/catch, so the exception could break the blazor connection.
         if (TheFile.Size > MaxFileSize)
         {
-            ErrorMessage = "The image must be smaller than 10 MB";
+            ErrorMessage = "The file must be smaller than 10 MB";
             return;
         }
 

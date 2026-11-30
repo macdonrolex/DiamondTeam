@@ -102,7 +102,7 @@ public class ImageUploadTests : BunitTestContext
         // Assert
         
         // The error message is set
-        Assert.That(page.Instance.ErrorMessage, Is.EqualTo("The image must be smaller than 10 MB"));
+        Assert.That(page.Instance.ErrorMessage, Is.EqualTo("The file must be smaller than 10 MB"));
         
         // Before uploading a too big image file, no error message
         Assert.That(preMarkup.Contains(page.Instance.ErrorMessage), Is.EqualTo(false));
