@@ -402,6 +402,18 @@ ul {
 
 
 /* Front-page image cards */
+.card-columns {
+    column-gap: 1.1rem;
+}
+
+.card-columns .game-card {
+    margin-bottom: 1.1rem;
+}
+
+.card-columns .game-card:hover {
+    transform: scale(1.05);
+}
+
 .game-card {
     position: relative;
     overflow: visible;
@@ -483,7 +495,8 @@ ul {
     opacity: 1;
 }
 
-/* Keep the active card and its dropdown above neighboring cards */
+/* Keep the hovered or focused card above neighboring cards. */
+.game-card:hover,
 .game-card:focus-within {
     position: relative;
     z-index: 20;
