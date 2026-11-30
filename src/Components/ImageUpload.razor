@@ -31,7 +31,7 @@
 
 @if (string.IsNullOrEmpty(ErrorMessage) == false)
 {
-    <p class="text-danger">@ErrorMessage</p>
+    <p class="post-create-error update-error">@ErrorMessage</p>
 }
 
 
@@ -42,27 +42,26 @@
     public const string DefaultImagePath = "/images/default-post.svg";
 
     // The image to start with: the post's current image (Update page), or the default image (Create page)
-    [Parameter]
-    public string InitialFilePath { get; set; } = DefaultImagePath;
-    
+    [Parameter] public string InitialFilePath { get; set; } = DefaultImagePath;
+
     // Largest accepted image size: 10 MB
     public long MaxFileSize = 10 * 1024 * 1024;
 
     // The file chosen by the user
     public IBrowserFile TheFile;
-    
+
     // A random file name, so users cannot choose the name or the location of the saved file
     public string TrustedFileName { get; set; }
 
     // Web path of the post's image (current, default, or newly uploaded), sent to the form by the hidden input
     public string FilePath = DefaultImagePath;
-    
+
     // The error message displayed to users
     public string ErrorMessage { get; set; } = "";
-    
+
     // Only common image formats are accepted; SVG files are excluded for safety.
     public static readonly List<string> AllowedImageExtensions =
-        [ ".jpg", ".jpeg", ".png", ".gif", ".webp" ];
+        [".jpg", ".jpeg", ".png", ".gif", ".webp"];
 
     /// <summary>
     /// Starts with the given image path: the post's current image (Update) or the default image (Create).
@@ -81,7 +80,7 @@
     {
         // The file chosen by the user
         TheFile = e.File;
-        
+
         // If the file is too big, fast fail
         // .Size is reported by the browser so a modified client could report a small size and send a large file, 
         // so it just a basic protection.
@@ -95,7 +94,7 @@
 
         // The file's extension (.jpg, .png, and so on), used in the saved file's name
         string extension = Path.GetExtension(TheFile.Name).ToLowerInvariant();
-        
+
         // Check if the file is an accepted image file. Not contain, fast fail
         if (AllowedImageExtensions.Contains(extension) == false)
         {
@@ -105,13 +104,13 @@
 
         // Set TrustedFileName
         TrustedFileName = Guid.NewGuid().ToString("N") + extension;
-        
+
         // The directory where we store images (wwwroot/data/images)
         string imagesFolder = Path.Combine(
             ProductService.WebHostEnvironment.WebRootPath,
             "data",
             "images");
-        
+
         // Make sure the images folder exists
         Directory.CreateDirectory(imagesFolder);
 
@@ -120,7 +119,7 @@
 
         // Create the file on disk, and close it automatically when this method ends.
         await using FileStream fs = new(path, FileMode.Create);
-        
+
         // OpenReadStream reads the bytes from the browser, and throws if the file is larger than MaxFileSize.
         // CopyToAsync writes them to the file in small pieces, so the whole image is never held in memory.
         await TheFile.OpenReadStream(MaxFileSize).CopyToAsync(fs);
@@ -128,8 +127,9 @@
         // Web path of the new file, used by the browser to load it (never the disk path).
         // Set only after the copy succeeds, so a failed upload keeps the previous image.
         FilePath = "/data/images/" + TrustedFileName;
-        
+
         // Reset the error message
         ErrorMessage = "";
     }
+
 }
