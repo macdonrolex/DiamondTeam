@@ -3766,8 +3766,66 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
     }
 }
 
-.preview-image {
-    height: 150px;
-    position: relative;
-    margin-bottom: 12px;
+
+/* ---------------------------------------------------------------
+   Game post modal (More Info)
+   Phones keep the original modal. From 768px wide (tablet and desktop)
+   the modal is wider, with a navy header, rounded corners and a big picture.
+   The votes and comments inside it are the original ones.
+   --------------------------------------------------------------- */
+@media (min-width: 768px) {
+
+    .game-modal {
+        max-width: 880px;
+        font-family: 'Nunito', system-ui, sans-serif;
+    }
+
+        .game-modal .modal-content {
+            overflow: hidden;
+            border: 0;
+            border-radius: 22px;
+            box-shadow: 0 24px 60px rgba(16, 18, 23, 0.35);
+        }
+
+        .game-modal .modal-header {
+            padding: 18px 28px;
+            border-bottom: 0;
+            background: #1F3A6E;
+            color: #fff;
+        }
+
+        .game-modal .modal-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+
+        .game-modal .close {
+            color: #fff;
+            opacity: .9;
+            text-shadow: none;
+        }
+
+        .game-modal .modal-body {
+            padding: 24px 28px 8px;
+        }
+
+            .game-modal .modal-body .card {
+                overflow: hidden;
+                border: 0;
+                border-radius: 16px;
+                background: #f4f6fb;
+            }
+
+            .game-modal .modal-body .card-img {
+                height: 380px;
+                border-radius: 0;
+                background-size: cover;
+                background-position: center;
+            }
+
+            .game-modal .modal-body .card-text {
+                font-family: inherit;
+                color: #3d4759;
+                line-height: 1.6;
+            }
 }
