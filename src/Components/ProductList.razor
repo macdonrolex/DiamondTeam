@@ -104,7 +104,8 @@
 {
     <div class="modal-backdrop fade show" @onclick="CloseProductModal"></div>
     <div class="modal fade show d-block" id="productModal" tabindex="-1" role="dialog" aria-labelledby="productTitle" aria-modal="true">
-        <div class="modal-dialog modal-dialog-centered" role="document">
+        @* "game-modal" gives the wider design on desktop; phones keep the original look *@
+        <div class="modal-dialog modal-dialog-centered game-modal" role="document">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="productTitle">@SelectedProduct.Title</h5>
