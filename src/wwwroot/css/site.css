@@ -3073,7 +3073,7 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
 }
 
 .comment-submit{
-    width: 450px;
+    width: 100%;
     display: flex;
     flex-direction: row;
     gap: 5px;
