@@ -3829,3 +3829,9 @@ body *:not(i):not(.fa):not(.fas):not(.far):not(.fab):not([class*="material-symbo
                 line-height: 1.6;
             }
 }
+
+.preview-image {
+    height: 150px;
+    position: relative;
+    margin-bottom: 12px;
+}
