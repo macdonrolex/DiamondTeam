@@ -1,3 +1,4 @@
+using System;
 using ContosoCrafts.WebSite.Models;
 using ContosoCrafts.WebSite.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -48,6 +49,9 @@ public class CreateModel : PageModel
         {
             return Page();
         }
+        
+        // Add date to the post
+        Product.DateAdded = DateTime.UtcNow;
         
         // Save the post to database
         ProductService.AddProduct(Product);
