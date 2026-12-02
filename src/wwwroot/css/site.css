@@ -248,25 +248,29 @@ body {
     /* Margin bottom by footer height */
     margin-bottom: 60px;
     /* Modify the background color*/
-    background-color: #f4f6f8;
-    background-position: center;
-    background-size: cover;
+    /* the wallpaper drawn smaller (zoomed out) along the bottom of the window and repeated sideways;
+       its sky colour fills the space above. Make 45vh smaller to zoom out more, bigger to zoom in. */
+    background-color: #f6fafd;
+    background-image: url("/images/gamehubwall.svg");
+    background-position: center bottom;
+    background-size: auto 45vh;
+    background-repeat: repeat-x;
     background-attachment: fixed;
     /* Modify the background color*/
     /* Modify all fonts*/
     font-family: Chalkduster, fantasy;
 }
 
-    body::before {
+   /* body::before {
         content: "";
         position: fixed;
         inset: -5px;
         z-index: -1;
-        background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("/images/gamewall.png") center / cover no-repeat;
-        filter: blur(3px);
+        
+      
         opacity: 0.55;
         pointer-events: none;
-    }
+    }*/
 
 p {
     font-family: Marker Felt, fantasy;
